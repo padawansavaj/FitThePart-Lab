@@ -1,0 +1,13 @@
+FIT THE PART — Tracking Comparison Lab v0.0.3
+Author: NotPopular. Experimental R&D only.
+
+Run on Windows: extract ZIP. In the extracted folder, run a local static server (e.g. Python: python -m http.server 8000), then open http://localhost:8000 in Chrome or Edge. A Python installation is required for that option.
+For iPhone: deploy these files to an HTTPS static host (e.g. GitHub Pages); open its published URL in Safari. Opening the downloaded HTML in Files is not a supported camera test. Internet is needed to fetch the pinned MediaPipe JS/WASM and Google model files. No model weights bundled. No camera images are sent by our application, and camera frames are held in RAM until cleared. Third-party hosting/CDN requests occur. This is not a native app or production game.
+
+Start camera, choose GPU (CPU if needed), stand safely in frame, record a three-second clip after countdown. Compare all models; review the same recorded frame across modes using the dropdown and slider. Run hybrid benchmark separately. Repeat with visible limbs, crossed arms, brief occlusion and direction reversal. Export JSON report after each recording if you wish to keep results. No actual images or landmarks in exported report. Pass/Fail/Not tested buttons are manual.
+
+Metrics measure model-reported landmark visibility and safeguard acceptance, NOT ground-truth anatomical accuracy. A 'Verified*' result only means all selected landmarks pass the acceptance rules, not that the pose is objectively correct. No game score is awarded. The final captured sample is the last sample before the three-second capture deadline; actual timestamp is reported. Recorded sampling is approximately 10 Hz. Hybrid benchmark is sequential replay, not a live throughput test. The validation layer uses heuristic normalized-coordinate segment lengths and jump thresholds, which can reject correct perspective changes. It does not solve identity tracking or true depth ambiguity. Predictions are experimental and never accepted as verified. Three subsequent accepted observations required after a loss. No full segmentation or independent ground truth in this build. Commercial IP clearance pending.
+
+Dependencies: @mediapipe/tasks-vision 0.10.22-rc.20250304 from jsDelivr, Google's pose_landmarker Lite/Full/Heavy v1 float16 assets. MediaPipe source license: https://github.com/google-ai-edge/mediapipe/blob/master/LICENSE — separate model/dependency review outstanding. The app's own source is a prototype, not a claim of exclusive rights to third-party software.
+
+Audit: JavaScript syntax checked with Node; synthetic safeguard tests run via node test.mjs. Browser/camera/model downloads and actual iPhone performance not tested in the development environment.
